@@ -2,6 +2,15 @@
 
 CRM completo com arquitetura MVC — REST API (Express + Prisma + PostgreSQL) e frontend React + TypeScript.
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![Contribute](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](CONTRIBUTING.md)
+
+CRM desenvolvido para gestão de contatos, oportunidades, tarefas e equipes. Contribuições em português e inglês são bem-vindas, inclusive de quem está começando no open source.
+
+**Comece aqui:** [Guia de contribuição](CONTRIBUTING.md) · [Tarefas abertas](https://github.com/EdNeu123/vext/issues) · [Roadmap](ROADMAP.md) · [Segurança](SECURITY.md) · [Código de conduta](CODE_OF_CONDUCT.md)
+
+> English: Vext CRM is a self-hostable CRM built with React, TypeScript, Express, Prisma and PostgreSQL. Contributions are welcome; see the [contributing guide](CONTRIBUTING.md). This project is under active development; evaluate it before production use.
+
+
 ## Arquitetura
 
 ```
@@ -43,10 +52,12 @@ vext/
 ### Pré-requisitos
 
 - [Docker Desktop](https://docs.docker.com/get-docker/) instalado e **rodando**
-- Node.js 18+ e npm
+- Node.js 22 LTS e npm (recomendado para desenvolvimento)
 - Git
 
 ### 1. Clone e configure as variáveis de ambiente
+
+Se pretende contribuir, faça um fork primeiro e clone a URL do seu próprio fork, conforme [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ```bash
 git clone https://github.com/EdNeu123/vext.git
@@ -54,7 +65,7 @@ cd vext/backend
 cp .env.example .env
 ```
 
-Edite o `.env` preenchendo os valores obrigatórios:
+Edite o `.env` preenchendo os valores obrigatórios. Os valores abaixo são apenas exemplos locais; substitua senhas e segredos por valores exclusivos e não exponha as portas do banco/pgAdmin à internet. Use somente dados fictícios. No PowerShell, use `Copy-Item .env.example .env` se necessário.
 
 ```env
 # Docker / PostgreSQL
@@ -98,7 +109,7 @@ GEMINI_API_KEY=""
 
 ```bash
 # Ainda em backend/
-npm install
+npm ci
 
 # Sobe o PostgreSQL + pgAdmin via Docker, aplica migrações e roda o seed
 npm run dev:init
@@ -117,7 +128,7 @@ npm run dev
 
 ```bash
 cd ../frontend
-npm install
+npm ci
 cp .env.example .env
 # Edite o .env:
 # VITE_API_URL=http://localhost:3001/api
@@ -266,3 +277,8 @@ firebase deploy
 **Backend:** Node.js · TypeScript · Express · Prisma ORM · PostgreSQL · JWT (access + refresh) · Zod · Helmet · bcryptjs · Winston · Swagger
 
 **Frontend:** React 18 · TypeScript · Vite · Tailwind CSS · Zustand · TanStack Query · Axios · Recharts · Lucide Icons
+
+
+## Licença
+
+Distribuído sob a [licença MIT](LICENSE), respeitando licenças e avisos de terceiros.
